@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>歌詞表示</title>
+</head>
+
+<body>
+    {% if song %}
+    <h1>{{ song.title }} by {{ song.artist }}</h1>
+
+    <h3>歌詞</h3>
+    <pre>{{ song.lyrics }}</pre>
+
+    {% if song.id in favorited_ids %}
+    <p style="color:green;">（登録済）</p>
+    {% else %}
+    <form method="POST" action="/favorite">
+        <input type="hidden" name="song_id" value="{{ song.id }}">
+        <button type="submit">お気に入りに追加</button>
+    </form>
+    {% endif %}
+    {% endif %}
+
+
+    {% if error %}
+    <p style="color:red;">{{ error }}</p>
+    {% endif %}
+
+    <p><a href="/search">検索に戻る</a></p>
+    <p><a href="/favorites">お気に入り一覧へ</a></p>
+    <p><a href="/">ホームに戻る</a></p>
+</body>
+
+</html>

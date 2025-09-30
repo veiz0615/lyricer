@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>検索結果</title>
+</head>
+
+<body>
+    <h1>検索結果</h1>
+
+    {% if error %}
+    <p style="color:red;">{{ error }}</p>
+    {% endif %}
+
+    {% if song_name %}
+    <h2>検索結果（同名曲）</h2>
+    <ul>
+        {% for song in songs %}
+        <li>
+            {{ song.title }} by {{ song.artist }}<br>
+
+            {% if song.id in favorited_ids %}
+            <span style="color:green;">（登録済）</span>
+            {% else %}
+            <form method="POST" action="/favorite" style="display:inline;">
+                <input type="hidden" name="song_id" value="{{ song.id }}">
+                <button type="submit">お気に入りに追加</button>
+            </form>
+            {% endif %}
+
+            <form method="GET" action="/lyrics/{{ song.id }}" style="display:inline;">
+                <button type="submit">歌詞を見る</button>
+            </form>
+        </li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+
+
+    {% if artist_name %}
+    <h2>{{ artist_name }} の楽曲一覧</h2>
+    <ul>
+        {% for song in songs %}
+        <li>
+            {{ song.title }} by {{ song.artist }}<br>
+
+            {% if song.id in favorited_ids %}
+            <span style="color:green;">（登録済）</span>
+            {% else %}
+            <form method="POST" action="/favorite" style="display:inline;">
+                <input type="hidden" name="song_id" value="{{ song.id }}">
+                <button type="submit">お気に入りに追加</button>
+            </form>
+            {% endif %}
+
+            <form method="GET" action="/lyrics/{{ song.id }}" style="display:inline;">
+                <button type="submit">歌詞を見る</button>
+            </form>
+        </li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+
+
+    <p><a href="/search">検索に戻る</a></p>
+    <p><a href="/">ホームに戻る</a></p>
+</body>
+
+</html>

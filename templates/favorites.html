@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>お気に入り一覧</title>
+</head>
+
+<body>
+    <h1>お気に入り一覧</h1>
+
+    {% if favorites %}
+    <ul>
+        {% for fav in favorites %}
+        <li>
+            {{ fav.song.title }} by {{ fav.song.artist }}<br>
+            <!-- 歌詞を見るボタン -->
+            <form method="GET" action="/lyrics/{{ fav.song_id }}" style="display:inline;">
+                <button type="submit">歌詞を見る</button>
+            </form>
+
+            <!-- お気に入りから削除ボタン -->
+            <form method="POST" action="/remove/{{ fav.song_id }}" style="display:inline;"
+                onsubmit="return confirm('お気に入りから削除しますか？')">
+                <input type="hidden" name="song_id" value="{{ fav.song_id }}">
+                <button type="submit">お気に入りから削除</button>
+            </form>
+            <!-- 登録日時を出す -->
+            （登録日時: {{ fav.added_at.strftime('%Y-%m-%d %H:%M') }}）
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>お気に入りはまだ登録されていません。</p>
+    {% endif %}
+
+
+    <p><a href="/search">検索に戻る</a></p>
+    <p><a href="/">ホームに戻る</a></p>
+</body>
+
+</html>

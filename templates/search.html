@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>楽曲検索</title>
+    <script src="{{ url_for('static', filename='placeholder.js') }}"></script>
+</head>
+
+<body>
+    <h1>楽曲検索</h1>
+
+    <form id="searchForm" method="POST" action="/search/song">
+        <label>
+            <input type="radio" name="search_type" value="song" checked>
+            曲名で検索
+        </label>
+        <label>
+            <input type="radio" name="search_type" value="artist">
+            アーティスト名で検索
+        </label>
+        <br><br>
+
+        <input type="text" name="query" id="query" placeholder="曲名を入力" required>
+        <br><br>
+
+        <button type="submit">検索</button>
+    </form>
+
+    <p><a href="/">ホームに戻る</a></p>
+</body>
+
+</html>
